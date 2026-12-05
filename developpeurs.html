@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Développeurs — Winterlight</title>
+  <meta name="description" content="Tester, utiliser et développer sur Winterlight : démo en ligne, format de scène JSON, éditeur visuel, bibliothèque partagée, ligne de commande et architecture.">
+  <meta property="og:image" content="https://mp329code.github.io/winterlight-releases/media/app/editor-scene.webp">
+  <meta name="theme-color" content="#071713">
+  <link rel="canonical" href="https://mp329code.github.io/winterlight-releases/developpeurs.html">
+  <meta property="og:url" content="https://mp329code.github.io/winterlight-releases/developpeurs.html">
+  <meta property="og:title" content="Développeurs — Winterlight">
+  <meta property="og:description" content="Tester, utiliser et développer sur Winterlight : démo en ligne, format de scène JSON, éditeur visuel, bibliothèque partagée, ligne de commande et architecture.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Winterlight">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="media/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="media/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @media (max-width: 640px) {
+      .table th, .table td { padding: 10px 8px; }
+      .table td:first-child, .table th:first-child { white-space: normal; }
+      .table td.muted { overflow-wrap: anywhere; }
+    }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 6l14.2 12M4.9 18 19.1 6M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-6.5-2.6-6.5-6 0-3.8 3.3-5.6 3.8-9.5 2.3 1.6 3.4 3.6 3.2 6 1-.6 1.7-1.7 2-3 1.7 1.6 3 3.9 3 6.5 0 3.4-2.5 6-5.5 6z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol><symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.8 2-1.8 0-1.3-1.2-1.7-1.2-2.9 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.2 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol><symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></symbol><symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2M7 10v4M11 10v4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol><symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol><symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol><symbol id="i-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 6 10h3l-4 6h5v5h4v-5h5l-4-6h3z"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol></svg>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="top solid">
+  <a class="brand" href="index.html"><img src="media/mark.svg" alt="" width="30" height="30">Winterlight</a>
+  <nav id="menu" aria-label="Pages">
+    <a href="scenes.html">Scènes</a>
+    <a href="personnaliser.html">Personnaliser</a>
+    <a href="developpeurs.html" aria-current="page">Développeurs</a>
+    <a href="installer.html">Installer</a>
+    <a href="demo/">Essayer</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="snow-toggle" type="button" aria-pressed="true" aria-label="Neige animée" title="Neige animée"><svg><use href="#i-snow"/></svg></button>
+    <a class="button primary small" href="installer.html" data-download><svg><use href="#i-download"/></svg><span>Télécharger</span></a>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<main id="contenu">
+  <section class="page-hero">
+    <div class="bg" aria-hidden="true"><img src="media/app/editor-scene.webp" alt=""></div>
+    <div class="wrap">
+      <p class="eyebrow reveal">Espace développeurs</p>
+      <h1 class="reveal" style="--d:.1s">Testez‑le. Utilisez‑le. Construisez dessus.</h1>
+      <p class="lede reveal" style="--d:.2s">Winterlight est une application de bureau construite sur des technologies du web. Ses scènes sont des données ouvertes et documentées, son éditeur les écrit pour vous, et sa bibliothèque les partage.</p>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:10px">
+    <div class="wrap paths" data-stagger>
+      <article class="path">
+        <span class="kicker">01 · tester</span>
+        <h2>Dans le navigateur, tout de suite.</h2>
+        <p>La démo est l’application elle-même, compilée pour le web : même moteur, mêmes scènes, mêmes réglages. Seule l’intégration au bureau (fond sous les icônes, économiseur) demande la version installée.</p>
+        <a class="button primary" href="demo/"><svg><use href="#i-play"/></svg>Lancer la démo</a>
+      </article>
+      <article class="path">
+        <span class="kicker">02 · utiliser</span>
+        <h2>Des scènes en données.</h2>
+        <p>Une scène est un fichier JSON validé : sapins, cadeaux, bougies, lumières, formes, modèles glTF, traces dans la neige. Écrivez-le à la main ou laissez l’éditeur le produire, puis partagez-le.</p>
+        <a class="button ghost" href="#format">Lire le format</a>
+      </article>
+      <article class="path">
+        <span class="kicker">03 · développer</span>
+        <h2>Étendre le moteur.</h2>
+        <p>Modèles de sapins, décors de cheminée, feu, neige, aurore : chaque famille accepte de nouveaux modèles. Le code source est public : clonez-le, lancez l’éditeur, proposez vos changements.</p>
+        <a class="button ghost" href="https://github.com/MP329COde/winterlight"><svg><use href="#i-github"/></svg>Voir le code</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="architecture">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Architecture</p>
+        <h2 class="reveal">Du fichier de scène à votre bureau.</h2>
+        <p class="lede reveal">Un même moteur sert l’application, l’éditeur, le précalcul et cette démo : ce que vous composez est exactement ce qui s’affiche.</p>
+      </div>
+      <div class="arch" data-stagger>
+        <div class="node"><b>content/</b><h3>Données</h3><p>Scènes, sapins et décors en JSON ; modèles .glb validés.</p></div>
+        <div class="node"><b>three.js</b><h3>Moteur de rendu</h3><p>Matériaux physiques, feu simulé, neige, post-traitement de type caméra.</p></div>
+        <div class="node"><b>bake</b><h3>Précalcul</h3><p>Boucles 2560 × 1440 rendues hors ligne, 16 échantillons par image, vérifiées par empreinte.</p></div>
+        <div class="node"><b>Tauri · Rust</b><h3>Bureau</h3><p>Fenêtre sous les icônes, multi-écrans, économiseur, mises à jour signées.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="format">
+    <div class="wrap split wide-right" style="align-items:start">
+      <div>
+        <p class="eyebrow">Format de scène · version 1</p>
+        <h2 class="reveal">Un fichier, une scène.</h2>
+        <p class="lede reveal">Une scène part d’une base procédurale (<code>fireplace</code>, <code>forest</code>, <code>tree</code>, <code>night</code>, <code>cabin</code> ou <code>empty</code>) et y ajoute des éléments. Elle peut aussi surcharger une scène existante : objets masqués (<code>remove</code>) ou déplacés (<code>overrides</code>).</p>
+        <p class="lede reveal" style="margin-top:14px">Le validateur refuse tout champ inconnu, borne chaque valeur et explique chaque erreur en français.</p>
+      </div>
+      <div class="code reveal-scale">
+        <div class="code-head"><span class="dots"><i></i><i></i><i></i></span>content/scenes/mon-salon.json<button class="copy" type="button">Copier</button></div>
+<pre tabindex="0" data-lang="json">{
+  "format": 1,
+  "id": "mon-salon",
+  "base": "tree",
+  "label": { "fr": "Mon salon de Noël", "en": "My Christmas lounge" },
+  "elements": [
+    {
+      "id": "grand-sapin", "type": "tree",
+      "position": [0, 0, -1.2],
+      "params": { "model": "nordmann", "height": 2.6, "bulbs": 220,
+                  "palette": "royal", "lightColor": "multicolor" }
+    },
+    {
+      "id": "boite-ronde", "type": "gift",
+      "position": [0.6, 0, -0.6],
+      "params": { "style": "hatbox", "paper": 2 }
+    },
+    {
+      "id": "bougie-rouge", "type": "candle",
+      "position": [-1.4, 0.9, -2],
+      "params": { "wax": "#b8352e", "flame": 1.2 }
+    },
+    {
+      "id": "lueur", "type": "light",
+      "position": [-1.4, 1.2, -2],
+      "params": { "color": "#ffb46b", "intensity": 2 }
+    }
+  ]
+}</pre>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:56px">
+      <div class="reveal" style="overflow-x:auto">
+        <table class="table">
+          <thead><tr><th>Type</th><th>Élément</th><th>Paramètres</th></tr></thead>
+          <tbody>
+            <tr><td><code>tree</code></td><td>Sapin décoré</td><td class="muted">model, height, palette, lightColor, bulbs, lights, ornaments, snow</td></tr>
+            <tr><td><code>gift</code></td><td>Cadeau</td><td class="muted">style, width, height, depth, paper</td></tr>
+            <tr><td><code>candle</code></td><td>Bougie</td><td class="muted">height, radius, wax, lit, flame</td></tr>
+            <tr><td><code>light</code></td><td>Lumière</td><td class="muted">kind, color, intensity, distance, angle, penumbra, castShadow</td></tr>
+            <tr><td><code>primitive</code></td><td>Forme simple</td><td class="muted">shape, color, roughness, metalness, emissive, texture, opacity…</td></tr>
+            <tr><td><code>model</code></td><td>Modèle 3D (glTF)</td><td class="muted">overrideMaterial, color, roughness, metalness, texture, opacity…</td></tr>
+            <tr><td><code>tracks</code></td><td>Traces dans la neige</td><td class="muted">kind (bottes, chevreuil, renard, lièvre, luge, ski), length, curve, density, depth, seed</td></tr>
+            <tr><td><code>snowdrift</code> <code>snowman</code></td><td>Congère, bonhomme de neige</td><td class="muted">dimensions, écharpe, chapeau, bras, graine</td></tr>
+            <tr><td><code>lantern</code> <code>logpile</code> <code>sled</code></td><td>Lanterne, tas de bûches, luge</td><td class="muted">hauteur, métal, rangées, bois, patins, neige</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="editeur">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Éditeur visuel</p>
+        <h2 class="reveal">Composer sans écrire une ligne.</h2>
+        <p class="lede reveal">Bibliothèque d’éléments à gauche, vue 3D au centre, inspecteur à droite. Chaque élément ajouté reçoit un nom lisible (« Sapin 3 »). La caméra du précalcul est dessinée en 3D avec son cadre 16:9 : cliquez-la pour la déplacer ou l’orienter. Raccourcis G, R, S pour déplacer, tourner, mettre à l’échelle ; P pour voir depuis la caméra du précalcul ; Ctrl+S pour enregistrer le JSON.</p>
+      </div>
+      <div class="tour reveal-scale" data-ms="7000">
+        <div class="tour-tabs" role="tablist" aria-label="Vues de l’éditeur">
+          <button role="tab" data-shot="ed-scene" data-title="Éditeur — Scène"><strong>Scène</strong><span>Ajouter, sélectionner, déplacer ; régler l’ambiance propre à la scène ; définir la caméra du précalcul.</span></button>
+          <button role="tab" data-shot="ed-modeles" data-title="Éditeur — Modèles"><strong>Atelier des modèles</strong><span>Un seul atelier pour tous les modèles : 42 sapins dessinés point par point, cheminées, bougies, bûches, sols, murs, plinthes, pieds de sapin. Recherche par nom, touche M. Visible dès le mode Avancé.</span></button>
+        </div>
+        <div class="app-window editor">
+          <div class="chrome"><i></i><i></i><i></i><span>Éditeur</span></div>
+          <div class="screen">
+            <img data-shot="ed-scene" class="on" src="media/app/editor-scene.webp" alt="Éditeur : scène de la cheminée, bibliothèque, hiérarchie et inspecteur" loading="lazy">
+            <img data-shot="ed-modeles" src="media/app/editor-modeles.webp" alt="Atelier des sapins : liste des modèles, silhouette et paramètres" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ligne-de-commande">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Ligne de commande</p>
+        <h2 class="reveal">Tout est scriptable.</h2>
+        <p class="lede reveal">Créer un fond, l’éditer, le précalculer, le publier : chaque étape a sa commande, utilisable en intégration continue. La bibliothèque passe par GitHub CLI ; aucun mot de passe n’est stocké.</p>
+        <ul class="lede reveal" style="padding-left:20px;margin-top:18px;display:grid;gap:8px">
+          <li>Intégrité : chaque fichier publié porte une empreinte sha256, vérifiée à l’installation.</li>
+          <li>Licences : CC-BY-4.0 ou CC0-1.0, au choix de l’auteur.</li>
+        </ul>
+      </div>
+      <div class="code terminal reveal-scale">
+        <div class="code-head"><span class="dots"><i></i><i></i><i></i></span>Terminal<button class="copy" type="button">Copier</button></div>
+<pre tabindex="0" data-lang="sh">$ git clone https://github.com/MP329COde/winterlight.git
+$ cd winterlight && npm install
+$ npm run new-scene -- mon-salon --base tree --label "Mon salon"
+$ npm run editor                 # éditeur sur http://127.0.0.1:5174
+$ npm run bake -- --scenes mon-salon
+$ node tools/library.mjs propose mon-salon --license CC-BY-4.0 --accept-rules
+$ node tools/library.mjs list    # créations publiées
+$ npm test && npm run test:e2e   # tests unitaires et Playwright</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contribuer">
+    <div class="wrap">
+      <div class="head center">
+        <p class="eyebrow">Contribuer</p>
+        <h2 class="reveal">Trois portes d’entrée.</h2>
+      </div>
+      <div class="features" data-stagger>
+        <article class="feature"><div class="ico"><svg><use href="#i-share"/></svg></div><h3>Proposer une création</h3><p>Une scène, un sapin, un décor : proposez-la depuis l’éditeur. Elle est contrôlée automatiquement, examinée, puis publiée si elle respecte <a href="regles.html">les règles</a>.</p></article>
+        <article class="feature"><div class="ico"><svg><use href="#i-flask"/></svg></div><h3>Tester et signaler</h3><p>Essayez la démo et les versions publiées sur votre matériel. Un ticket avec le journal exporté depuis « Assistance » aide beaucoup.</p><p><a href="https://github.com/MP329COde/winterlight-releases/issues/new">Ouvrir un ticket</a></p></article>
+        <article class="feature"><div class="ico"><svg><use href="#i-github"/></svg></div><h3>Modifier le code</h3><p>Le dépôt est public. Clonez-le, installez les dépendances (<code>npm install</code>), lancez <code>npm run dev</code> ou <code>npm run desktop</code>, puis proposez une demande de fusion.</p><p class="muted" style="font-size:14px">Licence PolyForm Noncommercial 1.0.0 : réutilisation et modification libres, y compris comme base de développement, à but non lucratif ; vente et usage commercial interdits (<a href="https://github.com/MP329COde/winterlight/blob/main/LICENSE">LICENSE</a>).</p><p><a href="https://github.com/MP329COde/winterlight">Dépôt du code sur GitHub</a></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="cta reveal-scale">
+        <video src="media/scenes/photo-06.mp4" poster="media/scenes/photo-06.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+        <p class="eyebrow">Bibliothèque partagée</p>
+        <h2>Votre scène sur d’autres bureaux.</h2>
+        <p class="lede">Les créations acceptées apparaissent dans la section « Bibliothèque » de l’application et s’installent en un clic.</p>
+        <div class="actions"><a class="button primary large" href="regles.html">Lire les règles</a><a class="button ghost large" href="https://github.com/MP329COde/winterlight-library/releases">Créations publiées</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="media/mark.svg" alt="" width="30" height="30">Winterlight</a>
+        <p class="muted">Fonds d’écran animés d’hiver, photoréalistes et personnalisables, pour macOS, Windows et Linux. Gratuit, sans compte, sans publicité.</p>
+      </div>
+      <div><h3>Découvrir</h3><ul><li><a href="scenes.html">Scènes</a></li><li><a href="personnaliser.html">Personnaliser</a></li><li><a href="demo/">Essayer en ligne</a></li></ul></div>
+      <div><h3>Obtenir</h3><ul><li><a href="installer.html">Installer</a></li><li><a href="https://github.com/MP329COde/winterlight-releases/releases">Toutes les versions</a></li><li><a href="installer.html#questions">Questions</a></li></ul></div>
+      <div><h3>Créer</h3><ul><li><a href="developpeurs.html">Développeurs</a></li><li><a href="https://github.com/MP329COde/winterlight">Code source</a></li><li><a href="regles.html">Règles de la bibliothèque</a></li><li><a href="https://github.com/MP329COde/winterlight-releases/issues">Signaler un problème</a></li></ul></div>
+    </div>
+    <div class="small"><span>Winterlight 0.4.2 · rendu par le moteur de l’application, captures non retouchées.</span><span>Aucune donnée collectée sur ce site · <a href="https://github.com/MP329COde/winterlight/blob/main/LICENSE">Licence</a> : utilisation libre, republication et revente interdites.</span></div>
+  </div>
+</footer>
+<script src="site.js" type="module"></script>
+</body>
+</html>

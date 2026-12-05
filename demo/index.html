@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr" data-theme="midnight">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Winterlight" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#071713" />
+    <link rel="icon" type="image/svg+xml" href="./assets/winterlight-mark-BkfIVc4N.svg" />
+    <title>Winterlight</title>
+    <!-- Écran de chargement : affiché dès la réception du HTML, remplacé par l’interface au montage. -->
+    <style>
+      html, body { margin: 0; height: 100%; background: #071713; }
+      .boot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; color: #f4f3ea; font: 500 15px/1.4 system-ui, sans-serif; }
+      .boot img { width: 56px; height: 56px; opacity: .92; }
+      .boot-bar { width: 160px; height: 3px; border-radius: 2px; background: #1f3a31; overflow: hidden; }
+      .boot-bar span { display: block; width: 40%; height: 100%; background: #e7c77a; animation: boot-slide 1.2s ease-in-out infinite; }
+      @keyframes boot-slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+      @media (prefers-reduced-motion: reduce) { .boot-bar span { animation: none; width: 100%; opacity: .5; } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-B0FXEJ6M.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-XEDQe5uy.css">
+  </head>
+  <body>
+    <div id="app"><div class="boot" role="status"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%20role='img'%20aria-labelledby='title%20desc'%3e%3ctitle%20id='title'%3eChristmas%20desktop%20—%20evergreen%20star%20mark%3c/title%3e%3cdesc%20id='desc'%3eMinimal%20evergreen%20tree%20with%20a%20four-point%20star%20and%20a%20curved%20snow%20base.%3c/desc%3e%3cdefs%3e%3clinearGradient%20id='pine'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3e%3cstop%20offset='0'%20stop-color='%2334765E'%3e%3c/stop%3e%3cstop%20offset='1'%20stop-color='%230B3027'%3e%3c/stop%3e%3c/linearGradient%3e%3clinearGradient%20id='gold'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3e%3cstop%20offset='0'%20stop-color='%23F5DFA2'%3e%3c/stop%3e%3cstop%20offset='1'%20stop-color='%23B78A42'%3e%3c/stop%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20d='M256%2038%20278%20105%20345%20127%20278%20149%20256%20216%20234%20149%20167%20127%20234%20105Z'%20fill='url(%23gold)'%3e%3c/path%3e%3cpath%20d='M256%20153%20174%20259h43L131%20354h76L105%20431h302l-102-77h76l-86-95h43Z'%20fill='url(%23pine)'%3e%3c/path%3e%3cpath%20d='M256%20164v259M191%20274q65%2032%20130%200M158%20366q98%2044%20196%200'%20fill='none'%20stroke='%23D8B66F'%20stroke-width='9'%20stroke-linecap='round'%3e%3c/path%3e%3cpath%20d='M91%20431q165%2048%20330%200'%20fill='none'%20stroke='%23F4F1E8'%20stroke-width='19'%20stroke-linecap='round'%3e%3c/path%3e%3c/svg%3e" alt="" width="56" height="56"><p>Chargement de l’ambiance…</p><div class="boot-bar" aria-hidden="true"><span></span></div></div></div>
+  <style>.wl-back{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:8px 13px;border-radius:999px;background:rgba(7,23,19,.86);border:1px solid #45675a;color:#f4f3ea;font:500 13px/1 Inter,system-ui,sans-serif;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:.9}.wl-back:hover{opacity:1}@media (max-width:900px),(max-height:500px){.wl-back span{display:none}.wl-back{width:36px;height:36px;padding:0;justify-content:center;font-size:16px}}.tv-mode-on .wl-back{display:none}@media (orientation:landscape) and (max-height:500px){.wl-back{left:50%;transform:translateX(-50%)}}</style><a class="wl-back" href="../index.html" aria-label="Retour au site Winterlight">←<span> Site Winterlight · démo en ligne</span></a></body>
+</html>
