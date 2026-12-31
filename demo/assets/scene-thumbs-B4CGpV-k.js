@@ -1,0 +1,1 @@
+const s=import.meta.glob?.("./editor/thumbs/*.jpg",{eager:!0,query:"?url",import:"default"})??{},r=Object.fromEntries(Object.entries(s).map(([e,t])=>[e.split("/").pop().slice(0,-4),t]));export{r as s};
